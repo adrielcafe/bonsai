@@ -19,8 +19,9 @@ gradle-plugin-android-library = { module = "com.android.library:com.android.libr
 
 kt-uuid-core = { module = "io.github.vooft:kt-uuid-core", version = "0.2.2" }
 
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.7.3" }
+
 okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization" }
 
 compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "compose" }
 compose-material = { module = "androidx.compose.material:material", version.ref = "material" }
@@ -31,3 +32,4 @@ compose-voyager = { module = "cafe.adriel.voyager:voyager-navigator", version.re
 [plugins]
 compose-multiplatform = { id = "org.jetbrains.compose", version = "1.7.1" }
 compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

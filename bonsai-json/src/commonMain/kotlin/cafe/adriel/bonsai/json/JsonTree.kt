@@ -15,29 +15,22 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
-public fun JsonBonsaiStyle(): BonsaiStyle<JsonElement> =
-    BonsaiStyle(
-        nodeNameTextStyle = BonsaiStyle.DefaultNodeTextStyle.copy(
-            fontFamily = FontFamily.Monospace
-        )
+fun JsonBonsaiStyle(): BonsaiStyle<JsonElement> = BonsaiStyle(
+    nodeNameTextStyle = BonsaiStyle.DefaultNodeTextStyle.copy(
+        fontFamily = FontFamily.Monospace
     )
+)
 
 @Composable
-public fun JsonTree(
-    json: String
-): Tree<JsonElement> =
-    Tree {
-        JsonNode(
-            key = null,
-            jsonElement = Json.Default.parseToJsonElement(json)
-        )
-    }
+fun JsonTree(json: String): Tree<JsonElement> = Tree {
+    JsonNode(
+        key = null,
+        jsonElement = Json.Default.parseToJsonElement(json)
+    )
+}
 
 @Composable
-private fun TreeScope.JsonNode(
-    key: String?,
-    jsonElement: JsonElement
-) {
+private fun TreeScope.JsonNode(key: String?, jsonElement: JsonElement) {
     when (jsonElement) {
         is JsonNull -> JsonPrimitiveNode(key, jsonElement)
         is JsonPrimitive -> JsonPrimitiveNode(key, jsonElement)
@@ -47,10 +40,7 @@ private fun TreeScope.JsonNode(
 }
 
 @Composable
-private fun TreeScope.JsonPrimitiveNode(
-    key: String?,
-    jsonPrimitive: JsonPrimitive
-) {
+private fun TreeScope.JsonPrimitiveNode(key: String?, jsonPrimitive: JsonPrimitive) {
     Leaf(
         content = jsonPrimitive,
         name = "${getFormattedKey(key)}${getFormattedValue(jsonPrimitive)}",
@@ -58,10 +48,7 @@ private fun TreeScope.JsonPrimitiveNode(
 }
 
 @Composable
-private fun TreeScope.JsonObjectNode(
-    key: String?,
-    jsonObject: JsonObject
-) {
+private fun TreeScope.JsonObjectNode(key: String?, jsonObject: JsonObject) {
     Branch(
         content = jsonObject,
         name = "${getFormattedKey(key)}{object}"
@@ -73,10 +60,7 @@ private fun TreeScope.JsonObjectNode(
 }
 
 @Composable
-private fun TreeScope.JsonArrayNode(
-    key: String?,
-    jsonArray: JsonArray
-) {
+private fun TreeScope.JsonArrayNode(key: String?, jsonArray: JsonArray) {
     Branch(
         content = jsonArray,
         name = "${getFormattedKey(key)}[array]"
@@ -87,10 +71,14 @@ private fun TreeScope.JsonArrayNode(
     }
 }
 
-private fun getFormattedKey(key: String?) =
-    if (key.isNullOrBlank()) ""
-    else "$key: "
+private fun getFormattedKey(key: String?) = if (key.isNullOrBlank()) {
+    ""
+} else {
+    "$key: "
+}
 
-private fun getFormattedValue(jsonPrimitive: JsonPrimitive) =
-    if (jsonPrimitive.isString) "\"${jsonPrimitive.contentOrNull}\""
-    else jsonPrimitive.contentOrNull
+private fun getFormattedValue(jsonPrimitive: JsonPrimitive) = if (jsonPrimitive.isString) {
+    "\"${jsonPrimitive.contentOrNull}\""
+} else {
+    jsonPrimitive.contentOrNull
+}
