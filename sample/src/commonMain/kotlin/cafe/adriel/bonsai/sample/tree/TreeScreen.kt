@@ -55,10 +55,7 @@ interface TreeScreen<T> : Screen {
     fun composeTree(): Tree<T>
 
     @Composable
-    fun BonsaiContent(
-        tree: Tree<T>,
-        modifier: Modifier
-    )
+    fun BonsaiContent(tree: Tree<T>, modifier: Modifier)
 
     @Composable
     private fun TopBar(title: String) {
@@ -80,9 +77,7 @@ interface TreeScreen<T> : Screen {
     }
 
     @Composable
-    private fun TreeController(
-        tree: Tree<T>
-    ) {
+    private fun TreeController(tree: Tree<T>) {
         Column {
             TreeControllerTitle("Expand")
             LazyRow {
@@ -115,9 +110,7 @@ interface TreeScreen<T> : Screen {
     }
 
     @Composable
-    private fun TreeControllerTitle(
-        text: String
-    ) {
+    private fun TreeControllerTitle(text: String) {
         Text(
             text = text,
             fontWeight = FontWeight.SemiBold,
@@ -126,10 +119,7 @@ interface TreeScreen<T> : Screen {
     }
 
     @Composable
-    private fun TreeControllerButton(
-        text: String,
-        onClick: () -> Unit
-    ) {
+    private fun TreeControllerButton(text: String, onClick: () -> Unit) {
         Button(
             onClick = onClick,
             modifier = Modifier.padding(horizontal = 4.dp)

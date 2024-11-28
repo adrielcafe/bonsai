@@ -16,40 +16,33 @@ import cafe.adriel.bonsai.core.tree.TreeScope
 import okio.FileSystem
 import okio.Path
 
-fun FileSystemBonsaiStyle(): BonsaiStyle<Path> =
-    BonsaiStyle(
-        nodeNameStartPadding = 4.dp,
-        nodeCollapsedIcon = { node ->
-            rememberVectorPainter(
-                if (node is BranchNode) Icons.Outlined.Folder
-                else Icons.AutoMirrored.Outlined.InsertDriveFile
-            )
-        },
-        nodeExpandedIcon = {
-            rememberVectorPainter(Icons.Outlined.FolderOpen)
-        }
-    )
-
-@Composable
-fun FileSystemTree(
-    rootPath: Path,
-    fileSystem: FileSystem,
-    selfInclude: Boolean = false
-): Tree<Path> =
-    Tree {
-        FileSystemTree(
-            rootPath = rootPath,
-            fileSystem = fileSystem,
-            selfInclude = selfInclude
+fun FileSystemBonsaiStyle(): BonsaiStyle<Path> = BonsaiStyle(
+    nodeNameStartPadding = 4.dp,
+    nodeCollapsedIcon = { node ->
+        rememberVectorPainter(
+            if (node is BranchNode) {
+                Icons.Outlined.Folder
+            } else {
+                Icons.AutoMirrored.Outlined.InsertDriveFile
+            }
         )
+    },
+    nodeExpandedIcon = {
+        rememberVectorPainter(Icons.Outlined.FolderOpen)
     }
+)
 
 @Composable
-private fun TreeScope.FileSystemTree(
-    rootPath: Path,
-    fileSystem: FileSystem,
-    selfInclude: Boolean = false
-) {
+fun FileSystemTree(rootPath: Path, fileSystem: FileSystem, selfInclude: Boolean = false): Tree<Path> = Tree {
+    FileSystemTree(
+        rootPath = rootPath,
+        fileSystem = fileSystem,
+        selfInclude = selfInclude
+    )
+}
+
+@Composable
+private fun TreeScope.FileSystemTree(rootPath: Path, fileSystem: FileSystem, selfInclude: Boolean = false) {
     if (selfInclude) {
         FileSystemNode(rootPath, fileSystem)
     } else {
@@ -60,10 +53,7 @@ private fun TreeScope.FileSystemTree(
 }
 
 @Composable
-private fun TreeScope.FileSystemNode(
-    path: Path,
-    fileSystem: FileSystem
-) {
+private fun TreeScope.FileSystemNode(path: Path, fileSystem: FileSystem) {
     if (fileSystem.metadata(path).isDirectory) {
         Branch(
             content = path,

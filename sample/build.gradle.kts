@@ -4,6 +4,8 @@ import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 plugins {
     `bonsai-base`
     id("com.android.application")
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
 }
 
 kotlin {
@@ -44,21 +46,33 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
+            implementation(project(":bonsai-core"))
+            implementation(project(":bonsai-file-system"))
+            implementation(project(":bonsai-json"))
+
+            implementation(compose.material)
+            implementation(compose.components.resources)
+            implementation(compose.materialIconsExtended)
+            implementation(libs.compose.activity)
+            implementation(libs.compose.voyager)
         }
 
         commonTest.dependencies {
             implementation(kotlin("test"))
         }
 
+        androidMain.dependencies {
+
+        }
     }
 }
 
 android {
-    namespace = "io.github.vooft"
+    namespace = "cafe.adriel.bonsai.sample"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "io.github.vooft"
+        applicationId = "cafe.adriel.bonsai.sample"
         minSdk = 21
         targetSdk = 35
         versionCode = 1
@@ -78,15 +92,4 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-}
-
-dependencies {
-    implementation(project(":bonsai-core"))
-    implementation(project(":bonsai-file-system"))
-    implementation(project(":bonsai-json"))
-
-    implementation(libs.compose.material)
-    implementation(libs.compose.material.icons)
-    implementation(libs.compose.activity)
-    implementation(libs.compose.voyager)
 }

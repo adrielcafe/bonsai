@@ -9,23 +9,15 @@ import java.io.File
 import java.nio.file.Path as NioPath
 
 @Composable
-fun FileSystemTree(
-    rootPath: File,
-    selfInclude: Boolean = false
-): Tree<Path> =
-    FileSystemTree(
-        rootPath = rootPath.toOkioPath(),
-        fileSystem = FileSystem.SYSTEM,
-        selfInclude = selfInclude
-    )
+fun FileSystemTree(rootPath: File, selfInclude: Boolean = false): Tree<Path> = FileSystemTree(
+    rootPath = rootPath.toOkioPath(),
+    fileSystem = FileSystem.SYSTEM,
+    selfInclude = selfInclude
+)
 
 @Composable
-fun FileSystemTree(
-    rootPath: NioPath,
-    selfInclude: Boolean = false
-): Tree<Path> =
-    FileSystemTree(
-        rootPath = rootPath.toOkioPath(),
-        fileSystem = FileSystem.SYSTEM,
-        selfInclude = selfInclude
-    )
+fun FileSystemTree(rootPath: NioPath, selfInclude: Boolean = false): Tree<Path> = FileSystemTree(
+    rootPath = rootPath.toOkioPath(),
+    fileSystem = FileSystem.SYSTEM,
+    selfInclude = selfInclude
+)

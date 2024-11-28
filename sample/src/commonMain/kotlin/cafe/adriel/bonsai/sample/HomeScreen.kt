@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import cafe.adriel.bonsai.sample.tree.DslTreeScreen
-import cafe.adriel.bonsai.sample.tree.FileSystemTreeScreen
 import cafe.adriel.bonsai.sample.tree.JsonTreeScreen
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
@@ -29,10 +28,6 @@ object HomeScreen : Screen {
                 screen = DslTreeScreen
             )
             SampleButton(
-                text = "File System Tree",
-                screen = FileSystemTreeScreen
-            )
-            SampleButton(
                 text = "JSON Tree",
                 screen = JsonTreeScreen
             )
@@ -40,10 +35,7 @@ object HomeScreen : Screen {
     }
 
     @Composable
-    private fun SampleButton(
-        text: String,
-        screen: Screen
-    ) {
+    private fun SampleButton(text: String, screen: Screen) {
         val navigator = LocalNavigator.currentOrThrow
 
         Button(
