@@ -16,7 +16,7 @@ kotlin {
         }
     }
 
-    jvm()
+    jvm("desktop")
 
 //    js {
 //        browser {
@@ -45,6 +45,8 @@ kotlin {
 //    }
 
     sourceSets {
+        val desktopMain by getting
+
         commonMain.dependencies {
             implementation(project(":bonsai-core"))
             implementation(project(":bonsai-file-system"))
@@ -63,6 +65,10 @@ kotlin {
 
         androidMain.dependencies {
 
+        }
+
+        desktopMain.dependencies {
+            implementation(compose.desktop.currentOs)
         }
     }
 }
