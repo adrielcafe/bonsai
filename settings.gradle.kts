@@ -1,7 +1,7 @@
 include(
-    ":sample",
+//    ":sample",
     ":bonsai-core",
-    ":bonsai-file-system",
-    ":bonsai-json",
+//    ":bonsai-file-system",
+//    ":bonsai-json",
 )
 
