@@ -9,7 +9,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import cafe.adriel.bonsai.core.tree.TreeScope
 
 @Composable
-public fun <T> TreeScope.Leaf(
+fun <T> TreeScope.Leaf(
     content: T,
     customIcon: NodeComponent<T>? = null,
     customName: NodeComponent<T>? = null,
@@ -35,7 +35,7 @@ public fun <T> TreeScope.Leaf(
 }
 
 @Composable
-public fun <T> TreeScope.Branch(
+fun <T> TreeScope.Branch(
     content: T,
     customIcon: NodeComponent<T>? = null,
     customName: NodeComponent<T>? = null,
@@ -94,6 +94,7 @@ internal class TreeApplier<T> : AbstractApplier<Node<T>?>(null) {
 
     override fun move(from: Int, to: Int, count: Int) {
         check(current == null)
+        @Suppress("UNCHECKED_CAST")
         (children as MutableList<Node<T>?>).move(from, to, count)
     }
 

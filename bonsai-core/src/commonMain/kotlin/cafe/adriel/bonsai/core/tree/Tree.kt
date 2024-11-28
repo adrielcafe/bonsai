@@ -16,22 +16,23 @@ import cafe.adriel.bonsai.core.tree.extension.SelectableTreeHandler
 @DslMarker
 private annotation class TreeMarker
 
+@ConsistentCopyVisibility
 @Immutable
 @TreeMarker
-public data class TreeScope internal constructor(
+data class TreeScope internal constructor(
     val depth: Int,
     internal val isExpanded: Boolean = false,
     internal val expandMaxDepth: Int = 0
 )
 
 @Stable
-public class Tree<T> internal constructor(
-    public val nodes: List<Node<T>>
+class Tree<T> internal constructor(
+    val nodes: List<Node<T>>
 ) : ExpandableTree<T> by ExpandableTreeHandler(nodes),
     SelectableTree<T> by SelectableTreeHandler(nodes)
 
 @Composable
-public fun <T> Tree(
+fun <T> Tree(
     content: @Composable TreeScope.() -> Unit
 ): Tree<T> {
     val applier = remember { TreeApplier<T>() }

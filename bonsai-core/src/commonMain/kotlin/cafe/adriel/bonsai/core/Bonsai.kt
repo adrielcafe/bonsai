@@ -31,11 +31,11 @@ import cafe.adriel.bonsai.core.tree.Tree
 import cafe.adriel.bonsai.core.tree.extension.ExpandableTree
 import cafe.adriel.bonsai.core.tree.extension.SelectableTree
 
-public typealias OnNodeClick<T> = ((Node<T>) -> Unit)?
-public typealias NodeIcon<T> = @Composable (Node<T>) -> Painter?
+typealias OnNodeClick<T> = ((Node<T>) -> Unit)?
+typealias NodeIcon<T> = @Composable (Node<T>) -> Painter?
 
 @Immutable
-public data class BonsaiScope<T> internal constructor(
+data class BonsaiScope<T> internal constructor(
     internal val expandableManager: ExpandableTree<T>,
     internal val selectableManager: SelectableTree<T>,
     internal val style: BonsaiStyle<T>,
@@ -44,27 +44,27 @@ public data class BonsaiScope<T> internal constructor(
     internal val onDoubleClick: OnNodeClick<T>,
 )
 
-public data class BonsaiStyle<T>(
-    public val toggleIcon: NodeIcon<T> = { rememberVectorPainter(Icons.Default.ChevronRight) },
-    public val toggleIconSize: Dp = 16.dp,
-    public val toggleIconColorFilter: ColorFilter? = null,
-    public val toggleShape: Shape = CircleShape,
-    public val toggleIconRotationDegrees: Float = 90f,
-    public val nodeIconSize: Dp = 24.dp,
-    public val nodePadding: PaddingValues = PaddingValues(all = 4.dp),
-    public val nodeShape: Shape = RoundedCornerShape(size = 4.dp),
-    public val nodeSelectedBackgroundColor: Color = Color.LightGray.copy(alpha = .8f),
-    public val nodeCollapsedIcon: NodeIcon<T> = { null },
-    public val nodeCollapsedIconColorFilter: ColorFilter? = null,
-    public val nodeExpandedIcon: NodeIcon<T> = nodeCollapsedIcon,
-    public val nodeExpandedIconColorFilter: ColorFilter? = nodeCollapsedIconColorFilter,
-    public val nodeNameStartPadding: Dp = 0.dp,
-    public val nodeNameTextStyle: TextStyle = DefaultNodeTextStyle,
-    public val useHorizontalScroll : Boolean = true
+data class BonsaiStyle<T>(
+    val toggleIcon: NodeIcon<T> = { rememberVectorPainter(Icons.Default.ChevronRight) },
+    val toggleIconSize: Dp = 16.dp,
+    val toggleIconColorFilter: ColorFilter? = null,
+    val toggleShape: Shape = CircleShape,
+    val toggleIconRotationDegrees: Float = 90f,
+    val nodeIconSize: Dp = 24.dp,
+    val nodePadding: PaddingValues = PaddingValues(all = 4.dp),
+    val nodeShape: Shape = RoundedCornerShape(size = 4.dp),
+    val nodeSelectedBackgroundColor: Color = Color.LightGray.copy(alpha = .8f),
+    val nodeCollapsedIcon: NodeIcon<T> = { null },
+    val nodeCollapsedIconColorFilter: ColorFilter? = null,
+    val nodeExpandedIcon: NodeIcon<T> = nodeCollapsedIcon,
+    val nodeExpandedIconColorFilter: ColorFilter? = nodeCollapsedIconColorFilter,
+    val nodeNameStartPadding: Dp = 0.dp,
+    val nodeNameTextStyle: TextStyle = DefaultNodeTextStyle,
+    val useHorizontalScroll : Boolean = true
 ) {
 
-    public companion object {
-        public val DefaultNodeTextStyle: TextStyle = TextStyle(
+    companion object {
+        val DefaultNodeTextStyle: TextStyle = TextStyle(
             fontWeight = FontWeight.Medium,
             fontSize = 12.sp
         )
@@ -72,7 +72,7 @@ public data class BonsaiStyle<T>(
 }
 
 @Composable
-public fun <T> Bonsai(
+fun <T> Bonsai(
     tree: Tree<T>,
     modifier: Modifier = Modifier,
     onClick: OnNodeClick<T> = tree::onNodeClick,
