@@ -6,7 +6,7 @@ import cafe.adriel.bonsai.core.node.extension.ExpandableNode
 import cafe.adriel.bonsai.core.node.extension.ExpandableNodeHandler
 import cafe.adriel.bonsai.core.node.extension.SelectableNode
 import cafe.adriel.bonsai.core.node.extension.SelectableNodeHandler
-import cafe.adriel.bonsai.core.util.randomUUID
+import io.github.vooft.ktuuid.UUID
 
 public typealias NodeComponent<T> = @Composable BonsaiScope<T>.(Node<T>) -> Unit
 
@@ -30,7 +30,7 @@ public sealed interface Node<T> {
 public class LeafNode<T> internal constructor(
     override val content: T,
     override val depth: Int,
-    override val key: String = randomUUID,
+    override val key: String = UUID.randomUUID().toString(),
     override val name: String = content.toString(),
     override val iconComponent: NodeComponent<T> = { DefaultNodeIcon(it) },
     override val nameComponent: NodeComponent<T> = { DefaultNodeName(it) }
@@ -40,7 +40,7 @@ public class LeafNode<T> internal constructor(
 public class BranchNode<T> internal constructor(
     override val content: T,
     override val depth: Int,
-    override val key: String = randomUUID,
+    override val key: String = UUID.randomUUID().toString(),
     override val name: String = content.toString(),
     override val iconComponent: NodeComponent<T> = { DefaultNodeIcon(it) },
     override val nameComponent: NodeComponent<T> = { DefaultNodeName(it) }

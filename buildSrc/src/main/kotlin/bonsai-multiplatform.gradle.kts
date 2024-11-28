@@ -1,4 +1,4 @@
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
     id("bonsai-base")
@@ -10,25 +10,28 @@ version = System.getenv("TAG") ?: "1.0-SNAPSHOT"
 
 kotlin {
     androidTarget {
+        compilerOptions {
+            jvmTarget.set(JvmTarget.JVM_11)
+        }
         publishLibraryVariants("release")
     }
 
     jvm()
 
-    js {
-        browser {
-            webpackTask {
-                mainOutputFileName = "mylib.js"
-            }
-        }
-        binaries.executable()
-    }
-
-    @OptIn(ExperimentalWasmDsl::class)
-    wasmJs {
-        browser()
-        binaries.executable()
-    }
+//    js {
+//        browser {
+//            webpackTask {
+//                mainOutputFileName = "mylib.js"
+//            }
+//        }
+//        binaries.executable()
+//    }
+//
+//    @OptIn(ExperimentalWasmDsl::class)
+//    wasmJs {
+//        browser()
+//        binaries.executable()
+//    }
 
 //    listOf(
 //        iosX64(),
@@ -52,11 +55,16 @@ kotlin {
     }
 }
 
-//android {
-//    namespace = "my.company.name"
-//    compileSdk = 35
-//
-//    defaultConfig {
-//        minSdk = 21
-//    }
-//}
+android {
+    namespace = "my.company.name"
+    compileSdk = 35
+
+    defaultConfig {
+        minSdk = 21
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+}
