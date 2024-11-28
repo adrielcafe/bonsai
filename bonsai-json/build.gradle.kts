@@ -1,5 +1,5 @@
 plugins {
-    `bonsai-multiplatform`
+    `bonsai-multiplatform-lib`
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.compose.compiler)

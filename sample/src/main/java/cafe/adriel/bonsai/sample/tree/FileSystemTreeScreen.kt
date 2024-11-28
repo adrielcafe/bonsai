@@ -2,13 +2,13 @@ package cafe.adriel.bonsai.sample.tree
 
 import android.os.Build
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.Adb
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.LocalCafe
 import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Mic
@@ -53,7 +53,7 @@ object FileSystemTreeScreen : TreeScreen<Path> {
                     getIcon(
                         path = node.content,
                         default = if (node is BranchNode) Icons.Outlined.Folder
-                        else Icons.Outlined.InsertDriveFile
+                        else Icons.AutoMirrored.Outlined.InsertDriveFile
                     )
                 },
                 nodeExpandedIcon = { node ->
