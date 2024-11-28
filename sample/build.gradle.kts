@@ -55,7 +55,6 @@ kotlin {
             implementation(compose.material)
             implementation(compose.components.resources)
             implementation(compose.materialIconsExtended)
-            implementation(libs.compose.activity)
             implementation(libs.compose.voyager)
         }
 
@@ -64,7 +63,7 @@ kotlin {
         }
 
         androidMain.dependencies {
-
+            implementation(libs.compose.activity)
         }
 
         desktopMain.dependencies {

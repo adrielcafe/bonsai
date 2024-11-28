@@ -4,13 +4,6 @@ plugins {
     alias(libs.plugins.compose.compiler)
 }
 
-buildscript {
-    repositories {
-        google()
-        mavenCentral()
-    }
-}
-
 kotlin {
     sourceSets {
         commonMain.dependencies {

@@ -1,17 +1,10 @@
 [versions]
 kotlin = "2.0.21"
-serialization = "1.7.3"
-
-compose = "1.7.5"
-composeMultiplatform = "1.7.1"
-composeActivity = "1.9.3"
-composeVoyager = "1.1.0-beta03"
-material = "1.7.5"
 
 [libraries]
 gradle-plugin-kotlin = { module = "org.jetbrains.kotlin:kotlin-gradle-plugin", version.ref = "kotlin" }
 gradle-plugin-detekt = { module = "io.gitlab.arturbosch.detekt:detekt-gradle-plugin", version = "1.23.7" }
-gradle-plugin-ktlint = { module = "org.jmailen.gradle:kotlinter-gradle", version = "4.4.1" }
+gradle-plugin-ktlint = { module = "org.jmailen.gradle:kotlinter-gradle", version = "4.5.0" }
 gradle-plugin-dokka = { module = "org.jetbrains.dokka:dokka-gradle-plugin", version = "1.9.20" }
 gradle-plugin-maven-central-publish = { module = "com.vanniktech:gradle-maven-publish-plugin", version = "0.30.0" }
 gradle-plugin-android-library = { module = "com.android.library:com.android.library.gradle.plugin", version = "8.7.2" }
@@ -22,11 +15,8 @@ kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serializa
 
 okio = { module = "com.squareup.okio:okio", version = "3.9.1" }
 
-compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "compose" }
-compose-material = { module = "androidx.compose.material:material", version.ref = "material" }
-compose-material-icons = { module = "androidx.compose.material:material-icons-extended", version.ref = "material" }
-compose-activity = { module = "androidx.activity:activity-compose", version.ref = "composeActivity" }
-compose-voyager = { module = "cafe.adriel.voyager:voyager-navigator", version.ref = "composeVoyager" }
+compose-activity = { module = "androidx.activity:activity-compose", version = "1.9.3" }
+compose-voyager = { module = "cafe.adriel.voyager:voyager-navigator", version = "1.1.0-beta03" }
 
 [plugins]
 compose-multiplatform = { id = "org.jetbrains.compose", version = "1.7.1" }
