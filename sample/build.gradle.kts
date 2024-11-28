@@ -20,15 +20,6 @@ kotlin {
 
     jvm("desktop")
 
-//    js {
-//        browser {
-//            webpackTask {
-//                mainOutputFileName = "mylib.js"
-//            }
-//        }
-//        binaries.executable()
-//    }
-//
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         moduleName = "composeApp"

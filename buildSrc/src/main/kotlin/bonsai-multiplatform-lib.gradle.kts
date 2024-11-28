@@ -21,15 +21,6 @@ kotlin {
 
     jvm()
 
-//    js {
-//        browser {
-//            webpackTask {
-//                mainOutputFileName = "mylib.js"
-//            }
-//        }
-//        binaries.executable()
-//    }
-
     @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
