@@ -34,6 +34,7 @@ import cafe.adriel.bonsai.core.tree.extension.SelectableTree
 typealias OnNodeClick<T> = ((Node<T>) -> Unit)?
 typealias NodeIcon<T> = @Composable (Node<T>) -> Painter?
 
+@ConsistentCopyVisibility
 @Immutable
 data class BonsaiScope<T> internal constructor(
     internal val expandableManager: ExpandableTree<T>,
