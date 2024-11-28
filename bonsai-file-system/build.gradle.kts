@@ -1,22 +1,20 @@
 plugins {
-    kotlin("multiplatform")
-    id("com.android.library")
-    id("org.jetbrains.compose")
-    id("com.vanniktech.maven.publish")
+    `bonsai-multiplatform`
+    alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.compose.multiplatform)
+    alias(libs.plugins.compose.compiler)
 }
-
-kotlinMultiplatform()
 
 kotlin {
     sourceSets {
-        val commonMain by getting {
-            dependencies {
-                api(projects.bonsaiCore)
-                api(libs.okio)
-                compileOnly(compose.foundation)
-                compileOnly(compose.ui)
-                compileOnly(compose.materialIconsExtended)
-            }
+        commonMain.dependencies {
+            api(project(":bonsai-core"))
+            api(libs.okio)
+            implementation(libs.kotlinx.serialization.json)
+            compileOnly(compose.foundation)
+            compileOnly(compose.ui)
+            compileOnly(compose.materialIconsExtended)
         }
     }
 }
+

@@ -9,7 +9,7 @@ import java.io.File
 import java.nio.file.Path as NioPath
 
 @Composable
-public fun FileSystemTree(
+fun FileSystemTree(
     rootPath: File,
     selfInclude: Boolean = false
 ): Tree<Path> =
@@ -20,7 +20,7 @@ public fun FileSystemTree(
     )
 
 @Composable
-public fun FileSystemTree(
+fun FileSystemTree(
     rootPath: NioPath,
     selfInclude: Boolean = false
 ): Tree<Path> =

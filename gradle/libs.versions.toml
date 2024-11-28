@@ -1,6 +1,5 @@
 [versions]
 kotlin = "2.0.21"
-okio = "3.9.1"
 serialization = "1.7.3"
 
 compose = "1.7.5"
@@ -21,7 +20,7 @@ kt-uuid-core = { module = "io.github.vooft:kt-uuid-core", version = "0.2.2" }
 
 kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.7.3" }
 
-okio = { module = "com.squareup.okio:okio", version.ref = "okio" }
+okio = { module = "com.squareup.okio:okio", version = "3.9.1" }
 
 compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "compose" }
 compose-material = { module = "androidx.compose.material:material", version.ref = "material" }

@@ -1,9 +1,9 @@
 package cafe.adriel.bonsai.filesystem
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.InsertDriveFile
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.FolderOpen
-import androidx.compose.material.icons.outlined.InsertDriveFile
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.unit.dp
@@ -16,13 +16,13 @@ import cafe.adriel.bonsai.core.tree.TreeScope
 import okio.FileSystem
 import okio.Path
 
-public fun FileSystemBonsaiStyle(): BonsaiStyle<Path> =
+fun FileSystemBonsaiStyle(): BonsaiStyle<Path> =
     BonsaiStyle(
         nodeNameStartPadding = 4.dp,
         nodeCollapsedIcon = { node ->
             rememberVectorPainter(
                 if (node is BranchNode) Icons.Outlined.Folder
-                else Icons.Outlined.InsertDriveFile
+                else Icons.AutoMirrored.Outlined.InsertDriveFile
             )
         },
         nodeExpandedIcon = {
@@ -31,7 +31,7 @@ public fun FileSystemBonsaiStyle(): BonsaiStyle<Path> =
     )
 
 @Composable
-public fun FileSystemTree(
+fun FileSystemTree(
     rootPath: Path,
     fileSystem: FileSystem,
     selfInclude: Boolean = false
