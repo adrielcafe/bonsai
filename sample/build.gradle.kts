@@ -40,16 +40,15 @@ kotlin {
         binaries.executable()
     }
 
-//    listOf(
-//        iosX64(),
+    listOf(
 //        iosArm64(),
-//        iosSimulatorArm64()
-//    ).forEach {
-//        it.binaries.framework {
-//            baseName = "mylib"
-//            isStatic = true
-//        }
-//    }
+        iosSimulatorArm64()
+    ).forEach { iosTarget ->
+        iosTarget.binaries.framework {
+            baseName = "SampleApp"
+            isStatic = true
+        }
+    }
 
     sourceSets {
         val desktopMain by getting

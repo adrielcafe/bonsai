@@ -27,16 +27,16 @@ kotlin {
         binaries.executable()
     }
 
-//    listOf(
+    listOf(
 //        iosX64(),
 //        iosArm64(),
-//        iosSimulatorArm64()
-//    ).forEach {
-//        it.binaries.framework {
-//            baseName = "mylib"
-//            isStatic = true
-//        }
-//    }
+        iosSimulatorArm64()
+    ).forEach {
+        it.binaries.framework {
+            baseName = "bonsai"
+            isStatic = true
+        }
+    }
 
     sourceSets {
         commonMain.dependencies {
