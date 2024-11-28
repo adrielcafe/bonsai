@@ -24,9 +24,7 @@ import androidx.compose.ui.unit.times
 import cafe.adriel.bonsai.core.BonsaiScope
 
 @Composable
-internal fun <T> BonsaiScope<T>.Node(
-    node: Node<T>
-) {
+internal fun <T> BonsaiScope<T>.Node(node: Node<T>) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
@@ -39,9 +37,7 @@ internal fun <T> BonsaiScope<T>.Node(
 }
 
 @Composable
-private fun <T> BonsaiScope<T>.ToggleIcon(
-    node: Node<T>
-) {
+private fun <T> BonsaiScope<T>.ToggleIcon(node: Node<T>) {
     val toggleIcon = style.toggleIcon(node) ?: return
 
     if (node is BranchNode) {
@@ -66,15 +62,16 @@ private fun <T> BonsaiScope<T>.ToggleIcon(
 }
 
 @Composable
-private fun <T> BonsaiScope<T>.NodeContent(
-    node: Node<T>
-) {
+private fun <T> BonsaiScope<T>.NodeContent(node: Node<T>) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .run {
-                if (node.isSelected.not()) clip(style.nodeShape)
-                else background(style.nodeSelectedBackgroundColor, style.nodeShape)
+                if (node.isSelected.not()) {
+                    clip(style.nodeShape)
+                } else {
+                    background(style.nodeSelectedBackgroundColor, style.nodeShape)
+                }
             }
             .then(clickableNode(node))
             .padding(style.nodePadding)
@@ -89,9 +86,7 @@ private fun <T> BonsaiScope<T>.NodeContent(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun <T> BonsaiScope<T>.clickableNode(
-    node: Node<T>
-): Modifier =
+private fun <T> BonsaiScope<T>.clickableNode(node: Node<T>): Modifier =
     if (onClick == null && onLongClick == null && onDoubleClick == null) {
         Modifier // no click action, return a noop modifier
     } else if (onLongClick == null && onDoubleClick == null) {

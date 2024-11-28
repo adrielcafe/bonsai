@@ -32,9 +32,7 @@ class Tree<T> internal constructor(
     SelectableTree<T> by SelectableTreeHandler(nodes)
 
 @Composable
-fun <T> Tree(
-    content: @Composable TreeScope.() -> Unit
-): Tree<T> {
+fun <T> Tree(content: @Composable TreeScope.() -> Unit): Tree<T> {
     val applier = remember { TreeApplier<T>() }
     val compositionContext = rememberCompositionContext()
     val composition = remember(applier, compositionContext) { Composition(applier, compositionContext) }

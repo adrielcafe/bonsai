@@ -25,8 +25,11 @@ internal class SelectableTreeHandler<T>(
         get() = nodes.filter { it.isSelected }
 
     override fun toggleSelection(node: Node<T>) {
-        if (node.isSelected) unselectNode(node)
-        else selectNode(node)
+        if (node.isSelected) {
+            unselectNode(node)
+        } else {
+            selectNode(node)
+        }
     }
 
     override fun selectNode(node: Node<T>) {

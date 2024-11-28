@@ -26,6 +26,8 @@ complexity:
     ignoreDefaultParameters: true
     functionThreshold: 7
     constructorThreshold: 8
+  TooManyFunctions:
+    active: false
 
 exceptions:
   TooGenericExceptionCaught:

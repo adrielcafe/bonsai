@@ -31,8 +31,11 @@ internal class ExpandableTreeHandler<T>(
     override fun toggleExpansion(node: Node<T>) {
         if (node !is BranchNode) return
 
-        if (node.isExpanded) collapseNode(node)
-        else expandNode(node)
+        if (node.isExpanded) {
+            collapseNode(node)
+        } else {
+            expandNode(node)
+        }
     }
 
     override fun collapseRoot() {

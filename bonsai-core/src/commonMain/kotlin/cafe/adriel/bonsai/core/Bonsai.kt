@@ -61,7 +61,7 @@ data class BonsaiStyle<T>(
     val nodeExpandedIconColorFilter: ColorFilter? = nodeCollapsedIconColorFilter,
     val nodeNameStartPadding: Dp = 0.dp,
     val nodeNameTextStyle: TextStyle = DefaultNodeTextStyle,
-    val useHorizontalScroll : Boolean = true
+    val useHorizontalScroll: Boolean = true
 ) {
 
     companion object {
@@ -99,10 +99,11 @@ fun <T> Bonsai(
             modifier = modifier
                 .fillMaxWidth()
                 .run {
-                    if (style.useHorizontalScroll)
+                    if (style.useHorizontalScroll) {
                         horizontalScroll(rememberScrollState())
-                    else
+                    } else {
                         this
+                    }
                 }
         ) {
             items(tree.nodes, { it.key }) { node ->
