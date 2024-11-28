@@ -1,5 +1,7 @@
 import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
+import org.jetbrains.kotlin.gradle.targets.js.webpack.KotlinWebpackConfig
 
 plugins {
     `bonsai-base`
@@ -27,11 +29,25 @@ kotlin {
 //        binaries.executable()
 //    }
 //
-//    @OptIn(ExperimentalWasmDsl::class)
-//    wasmJs {
-//        browser()
-//        binaries.executable()
-//    }
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        moduleName = "composeApp"
+        browser {
+            val rootDirPath = project.rootDir.path
+            val projectDirPath = project.projectDir.path
+            commonWebpackConfig {
+                outputFileName = "composeApp.js"
+                devServer = (devServer ?: KotlinWebpackConfig.DevServer()).apply {
+                    static = (static ?: mutableListOf()).apply {
+                        // Serve sources to debug inside browser
+                        add(rootDirPath)
+                        add(projectDirPath)
+                    }
+                }
+            }
+        }
+        binaries.executable()
+    }
 
 //    listOf(
 //        iosX64(),
@@ -49,12 +65,15 @@ kotlin {
 
         commonMain.dependencies {
             implementation(project(":bonsai-core"))
-            implementation(project(":bonsai-file-system"))
             implementation(project(":bonsai-json"))
 
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.ui)
             implementation(compose.material)
-            implementation(compose.components.resources)
             implementation(compose.materialIconsExtended)
+
+            implementation(libs.kotlinx.serialization.json)
             implementation(libs.compose.voyager)
         }
 

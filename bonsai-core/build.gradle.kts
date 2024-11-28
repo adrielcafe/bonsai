@@ -7,10 +7,10 @@ plugins {
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            compileOnly(compose.runtime)
-            compileOnly(compose.foundation)
-            compileOnly(compose.ui)
-            compileOnly(compose.materialIconsExtended)
+            implementation(compose.runtime)
+            implementation(compose.foundation)
+            implementation(compose.ui)
+            implementation(compose.materialIconsExtended)
             implementation(libs.kt.uuid.core)
         }
     }

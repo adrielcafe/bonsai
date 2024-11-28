@@ -11,9 +11,9 @@ kotlin {
             api(project(":bonsai-core"))
             api(libs.okio)
             implementation(libs.kotlinx.serialization.json)
-            compileOnly(compose.foundation)
-            compileOnly(compose.ui)
-            compileOnly(compose.materialIconsExtended)
+            implementation(compose.foundation)
+            implementation(compose.ui)
+            implementation(compose.materialIconsExtended)
         }
     }
 }

@@ -10,8 +10,9 @@ kotlin {
         commonMain.dependencies {
             api(project(":bonsai-core"))
             api(libs.kotlinx.serialization.json)
-            compileOnly(compose.foundation)
-            compileOnly(compose.ui)
+            implementation(compose.runtime)
+            implementation(compose.ui)
+            implementation(compose.foundation)
         }
     }
 }
