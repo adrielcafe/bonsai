@@ -2,6 +2,7 @@ package cafe.adriel.bonsai.core.tree
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Composition
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
@@ -38,5 +39,6 @@ public fun <T> Tree(
     val compositionContext = rememberCompositionContext()
     val composition = remember(applier, compositionContext) { Composition(applier, compositionContext) }
     composition.setContent { TreeScope(depth = 0).content() }
+    DisposableEffect(composition) { onDispose { composition.dispose() } }
     return remember(applier) { Tree(applier.children) }
 }
